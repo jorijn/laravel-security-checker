@@ -26,6 +26,15 @@ jobs:
           - php: '8.5'
             laravel: '13.*'
             variant: 'symfony-8'
+          # Guzzle 8 needs Laravel 13 (illuminate/http 12 caps Guzzle at ^7.8.2), and
+          # enlightn/security-checker caps it at ^7, so these jobs drop Enlightn too.
+          # Oldest and newest supported PHP, like the e2e jobs.
+          - php: '8.3'
+            laravel: '13.*'
+            variant: 'guzzle-8'
+          - php: '8.5'
+            laravel: '13.*'
+            variant: 'guzzle-8'
 
     name: PHP ${{ matrix.php }} - Laravel ${{ matrix.laravel }}${{ matrix.variant != 'default' && format(' ({0})', matrix.variant) || '' }}
 
@@ -44,15 +53,20 @@ jobs:
         if: matrix.variant != 'default'
         run: composer remove --dev enlightn/security-checker --no-update
 
+      - name: Require Guzzle 8
+        # Without an explicit require Composer keeps Guzzle 7, which the default jobs already cover.
+        if: matrix.variant == 'guzzle-8'
+        run: composer require "guzzlehttp/guzzle:^8.0" --no-update
+
       - name: Install dependencies
         run: |
           composer require "illuminate/contracts=${{ matrix.laravel }}" --prefer-stable --no-update
           composer update --prefer-dist --no-interaction --no-progress
 
-      - name: Show the resolved Laravel and Symfony versions
+      - name: Show the resolved Laravel, Symfony and Guzzle versions
         # `composer show` takes a single package name, hence the loop.
         run: |
-          for package in laravel/framework symfony/console; do
+          for package in laravel/framework symfony/console guzzlehttp/guzzle; do
             composer show "$package" | grep -E '^(name|versions) +:'
           done
 
