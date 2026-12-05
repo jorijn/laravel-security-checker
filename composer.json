@@ -20,7 +20,7 @@
     "require": {
         "php": "^8.3",
         "composer/semver": "^3.4",
-        "guzzlehttp/guzzle": "^7.8",
+        "guzzlehttp/guzzle": "^7.8|^8.0",
         "illuminate/bus": "^12.0|^13.0|^14.0",
         "illuminate/console": "^12.0|^13.0|^14.0",
         "illuminate/http": "^12.0|^13.0|^14.0",
@@ -41,7 +41,7 @@
     },
     "suggest": {
         "laravel/slack-notification-channel": "Required for security-check:slack.",
-        "enlightn/security-checker": "Only needed for the deprecated \"enlightn\" driver (FriendsOfPHP database), which will be removed in 5.0."
+        "enlightn/security-checker": "Only needed for the deprecated \"enlightn\" driver (FriendsOfPHP database), which will be removed in 5.0. Requires Guzzle 7."
     },
     "autoload": {
         "psr-4": {
