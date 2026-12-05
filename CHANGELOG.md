@@ -1,5 +1,12 @@
 # Changelog for Laravel Security Checker
 
+## [4.1.1](https://github.com/jorijn/laravel-security-checker/compare/v4.1.0...v4.1.1) (2026-12-05)
+
+
+### Dependencies
+
+* allow Guzzle 8 (guzzlehttp/guzzle ^7.8|^8.0) ([9ec4af3](https://github.com/jorijn/laravel-security-checker/commit/9ec4af39def7d0574ad79848efe10995ec01d4b7))
+
 ## [4.1.0](https://github.com/jorijn/laravel-security-checker/compare/v4.0.0...v4.1.0) (2026-11-25)
 
 
